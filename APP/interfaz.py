@@ -1091,6 +1091,9 @@ class App:
             self.fail(str(exc))
             return
         self.set_dot(SUCCESS)
+        self.last_project = result.ruta
+        self.open_button.set_state("normal")
+        self.copy_button.set_state("normal")
         if not result.archivos:
             self.status.set(f"La ruta de {result.ruta.name} ya está al día · No hacía falta cambiar nada.")
             self.write_log("La ruta ya estaba al día.")

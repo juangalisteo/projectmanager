@@ -13,6 +13,7 @@ __pycache__/
 
 # Archivos temporales del generador del manual
 PLANTILLA/00_MODULOS/MANUAL/03_SOURCE/00_TEMP/
+PLANTILLA/00_MODULOS/MANUAL_IMAGENES/03_SOURCE/00_TEMP/
 
 # Archivos de Windows
 Thumbs.db

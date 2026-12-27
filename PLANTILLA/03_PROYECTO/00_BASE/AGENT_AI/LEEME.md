@@ -35,7 +35,7 @@ a que te diga que sí. Respóndeme en español y con palabras sencillas, y
 dame siempre tu recomendación.
 ```
 
-**Si mueves o renombras la carpeta:** cambia la ruta de `00_INICIO_CHAT.md` y el campo `proyecto.ruta` de `00_CONFIG/00_PROJECT_CONFIG.json`.
+**Si mueves o renombras la carpeta:** usa el botón «Actualizar ruta» de Project Manager y elige esta carpeta: cambia la ruta de `00_INICIO_CHAT.md` y los campos `proyecto.ruta` y `proyecto.carpeta` de `00_CONFIG/00_PROJECT_CONFIG.json` de una vez.
 
 ## Lo que abres tú
 
