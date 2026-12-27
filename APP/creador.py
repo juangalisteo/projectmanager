@@ -52,6 +52,9 @@ TIPOS = {
     "GENERAL": "General",
 }
 ORIGINAL_COLOR = "#C7A15B"
+# Folder names that Windows does not allow, even without an extension.
+RESERVADOS_WINDOWS = {"CON", "PRN", "AUX", "NUL",
+                      *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
 ORIGINAL_COLORS = {
     "background": "#FAFAF7", "surface": "#FFFFFF", "text": "#22343D", "muted": "#596771",
     "accent": "#C7A15B", "accent_text": "#7B5A26", "accent_surface": "#F3E9D6", "border": "#DADFE1",
@@ -122,7 +125,8 @@ class Resultado:
 # ── Ajustes guardados ─────────────────────────────────────────────────────
 def cargar_ajustes() -> dict:
     try:
-        return json.loads(SETTINGS.read_text(encoding="utf-8"))
+        datos = json.loads(SETTINGS.read_text(encoding="utf-8"))
+        return datos if isinstance(datos, dict) else {}
     except Exception:
         return {}
 
@@ -314,6 +318,8 @@ def crear_proyecto(o: Opciones) -> Resultado:
     carpeta = nombre_carpeta(o.nombre)
     if not carpeta:
         raise ErrorProyecto("El nombre tiene que llevar al menos una letra o un número.")
+    if carpeta in RESERVADOS_WINDOWS:
+        raise ErrorProyecto(f"«{carpeta}» es un nombre reservado de Windows. Elige otro nombre.")
     if o.tipo != "DOCUMENTO":  # colour and the images manual only apply to Documento
         o.color, o.imagenes = None, False
     if o.color:
@@ -321,6 +327,7 @@ def crear_proyecto(o: Opciones) -> Resultado:
     destino = Path(o.destino).expanduser()
     if not str(o.destino).strip() or not destino.is_dir():
         raise ErrorProyecto("Elige una carpeta de destino que exista.")
+    destino = destino.resolve()  # stored paths must be absolute, even if --destino was relative
     if not PLANTILLA.is_dir():
         raise ErrorProyecto(f"No encuentro la carpeta PLANTILLA en {ROOT}.")
     faltan = [origen for origen, _, _, condicion in PIEZAS if condicion(o) and not (PLANTILLA / origen).exists()]
@@ -332,12 +339,12 @@ def crear_proyecto(o: Opciones) -> Resultado:
         raise ErrorProyecto(f"Ya existe una carpeta llamada {carpeta} en el destino. Cambia el nombre o el destino.")
 
     temporal = destino / f".{carpeta}_CREANDO"
-    if temporal.exists():
-        shutil.rmtree(temporal)
     mapa = valores(o, carpeta, final)
     claves = activas(o)
     procesados = []
     try:
+        if temporal.exists():
+            shutil.rmtree(temporal)
         for origen, dentro, con_etiquetas, condicion in PIEZAS:
             if not condicion(o):
                 continue

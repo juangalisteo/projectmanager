@@ -293,6 +293,48 @@ class CreateTests(unittest.TestCase):
         finally:
             creador.PIEZAS = original
 
+    def test_relative_destination_saved_as_absolute(self):
+        """A relative --destino is saved as an absolute path in the prompt and the card."""
+        import os
+        old = os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "sub").mkdir()
+            try:
+                os.chdir(tmp)
+                r = make("sub", nombre="Proyecto relativo")
+            finally:
+                os.chdir(old)
+            self.assertTrue(r.ruta.is_absolute())
+            config = json.loads((r.ruta / "00_CONFIG/00_PROJECT_CONFIG.json").read_text(encoding="utf-8"))
+            self.assertEqual(config["proyecto"]["ruta"], str(r.ruta))
+            self.assertEqual(Path(config["proyecto"]["ruta"]), r.ruta.resolve())
+            self.assertIn(str(r.ruta), (r.ruta / "00_INICIO_CHAT.md").read_text(encoding="utf-8"))
+
+    def test_windows_reserved_names(self):
+        """Names Windows reserves (CON, PRN, NUL, COM1…) are rejected before creating anything."""
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ["CON", "prn", "Aux", "NUL", "COM1", "lpt9"]:
+                with self.assertRaises(creador.ErrorProyecto):
+                    make(tmp, nombre=name)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+            r = make(tmp, nombre="CON_1")  # only the exact reserved word is forbidden
+            self.assertEqual(r.carpeta, "CON_1")
+
+    def test_settings_must_be_an_object(self):
+        """A broken or non-object settings file is ignored instead of crashing the app."""
+        with tempfile.TemporaryDirectory() as tmp:
+            original = creador.SETTINGS
+            creador.SETTINGS = Path(tmp) / "projectmanager_ajustes.json"
+            try:
+                creador.SETTINGS.write_text("[1, 2]", encoding="utf-8")
+                self.assertEqual(creador.cargar_ajustes(), {})
+                creador.SETTINGS.write_text("{no es JSON", encoding="utf-8")
+                self.assertEqual(creador.cargar_ajustes(), {})
+                creador.SETTINGS.write_text('{"autor": "Ana"}', encoding="utf-8")
+                self.assertEqual(creador.cargar_ajustes(), {"autor": "Ana"})
+            finally:
+                creador.SETTINGS = original
+
 
 if __name__ == "__main__":
     unittest.main()

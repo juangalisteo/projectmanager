@@ -8,7 +8,7 @@
 | Creado | [FECHA], con Project Manager |
 | Autor | [AUTOR] |
 
-> **Si mueves o renombras esta carpeta**, cambia la ruta en la tabla de arriba y en `00_INICIO_CHAT.md`. Claude usa esa ruta para pedir acceso.
+> **Si mueves o renombras esta carpeta**, usa el botón «Actualizar ruta» de Project Manager y elige esta carpeta: cambia la ruta en la tabla de arriba y en `00_INICIO_CHAT.md` de una vez. Claude usa esa ruta para pedir acceso.
 
 ## Para empezar
 

@@ -97,7 +97,6 @@ PROJECT_MANAGER
     02_DOCUMENTO\               Documento (00_BASE y 01_CODEX)
     03_PROYECTO\                Proyecto (00_BASE, 01_CODEX y 02_LICENSE)
   tests\                        Pruebas del creador
-  AGENT_AI\                     Estado de este programa para trabajar con la IA
   docs\                         Imágenes del README
   README.md                     Presentación del proyecto (GitHub)
   CHANGELOG.md                  Historial de versiones

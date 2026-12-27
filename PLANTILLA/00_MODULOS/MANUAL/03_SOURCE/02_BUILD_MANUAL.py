@@ -28,7 +28,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CFG = json.loads((HERE / '00_MANUAL_CONFIG.json').read_text(encoding='utf-8'))
 LAY = CFG['layout']
-spec = importlib.util.spec_from_file_location('palette', HERE / '01_PALETTE.py')
+_palette = HERE / '01_PALETTE.py'
+if not _palette.exists():  # MANUAL_IMAGENES is an overlay: in the repo its palette lives in MANUAL
+    _palette = HERE.parent.parent / 'MANUAL' / '03_SOURCE' / '01_PALETTE.py'
+spec = importlib.util.spec_from_file_location('palette', _palette)
 PAL = importlib.util.module_from_spec(spec); spec.loader.exec_module(PAL)
 
 for n, f in [('R', 'Inter-Regular.ttf'), ('M', 'Inter-Medium.ttf'), ('S', 'Inter-SemiBold.ttf'), ('B', 'Inter-Bold.ttf')]:
@@ -2181,51 +2184,6 @@ def closing_square_compass(b, cx0, t0, k):
 
 
 IMG_VISUALS = {'img_models': v_img_models, 'img_palette': v_img_palette, 'img_type': v_img_type, 'img_strokes': v_img_strokes,
-               'img_gaps': v_img_gaps, 'img_hatch': v_img_hatch, 'img_frame': v_img_frame, 'img_circles': v_img_circles,
-               'img_labels': v_img_labels, 'img_ornaments': v_img_ornaments, 'img_construction': v_img_construction,
-               'img_shapes': v_img_shapes, 'img_info_pieces': v_img_info_pieces, 'img_axis': v_img_axis, 'img_zones': v_img_zones,
-               'img_formats': v_img_formats, 'img_crops': v_img_crops, 'img_dos': v_img_dos, 'img_info_triad': v_img_info_triad,
-               'img_info_process': v_img_info_process, 'img_info_compare': v_img_info_compare, 'img_eye_steps': v_img_eye_steps,
-               'img_eye_donts': v_img_eye_donts}
-
-
-VISUALS = {'img_models': v_img_models, 'img_palette': v_img_palette, 'img_type': v_img_type, 'img_strokes': v_img_strokes,
-               'img_gaps': v_img_gaps, 'img_hatch': v_img_hatch, 'img_frame': v_img_frame, 'img_circles': v_img_circles,
-               'img_labels': v_img_labels, 'img_ornaments': v_img_ornaments, 'img_construction': v_img_construction,
-               'img_shapes': v_img_shapes, 'img_info_pieces': v_img_info_pieces, 'img_axis': v_img_axis, 'img_zones': v_img_zones,
-               'img_formats': v_img_formats, 'img_crops': v_img_crops, 'img_dos': v_img_dos, 'img_info_triad': v_img_info_triad,
-               'img_info_process': v_img_info_process, 'img_info_compare': v_img_info_compare, 'img_eye_steps': v_img_eye_steps,
-               'img_eye_donts': v_img_eye_donts}
-
-
-VISUALS = {'img_models': v_img_models, 'img_palette': v_img_palette, 'img_type': v_img_type, 'img_strokes': v_img_strokes,
-               'img_gaps': v_img_gaps, 'img_hatch': v_img_hatch, 'img_frame': v_img_frame, 'img_circles': v_img_circles,
-               'img_labels': v_img_labels, 'img_ornaments': v_img_ornaments, 'img_construction': v_img_construction,
-               'img_shapes': v_img_shapes, 'img_info_pieces': v_img_info_pieces, 'img_axis': v_img_axis, 'img_zones': v_img_zones,
-               'img_formats': v_img_formats, 'img_crops': v_img_crops, 'img_dos': v_img_dos, 'img_info_triad': v_img_info_triad,
-               'img_info_process': v_img_info_process, 'img_info_compare': v_img_info_compare, 'img_eye_steps': v_img_eye_steps,
-               'img_eye_donts': v_img_eye_donts}
-
-
-VISUALS = {'img_models': v_img_models, 'img_palette': v_img_palette, 'img_type': v_img_type, 'img_strokes': v_img_strokes,
-               'img_gaps': v_img_gaps, 'img_hatch': v_img_hatch, 'img_frame': v_img_frame, 'img_circles': v_img_circles,
-               'img_labels': v_img_labels, 'img_ornaments': v_img_ornaments, 'img_construction': v_img_construction,
-               'img_shapes': v_img_shapes, 'img_info_pieces': v_img_info_pieces, 'img_axis': v_img_axis, 'img_zones': v_img_zones,
-               'img_formats': v_img_formats, 'img_crops': v_img_crops, 'img_dos': v_img_dos, 'img_info_triad': v_img_info_triad,
-               'img_info_process': v_img_info_process, 'img_info_compare': v_img_info_compare, 'img_eye_steps': v_img_eye_steps,
-               'img_eye_donts': v_img_eye_donts}
-
-
-VISUALS = {'img_models': v_img_models, 'img_palette': v_img_palette, 'img_type': v_img_type, 'img_strokes': v_img_strokes,
-               'img_gaps': v_img_gaps, 'img_hatch': v_img_hatch, 'img_frame': v_img_frame, 'img_circles': v_img_circles,
-               'img_labels': v_img_labels, 'img_ornaments': v_img_ornaments, 'img_construction': v_img_construction,
-               'img_shapes': v_img_shapes, 'img_info_pieces': v_img_info_pieces, 'img_axis': v_img_axis, 'img_zones': v_img_zones,
-               'img_formats': v_img_formats, 'img_crops': v_img_crops, 'img_dos': v_img_dos, 'img_info_triad': v_img_info_triad,
-               'img_info_process': v_img_info_process, 'img_info_compare': v_img_info_compare, 'img_eye_steps': v_img_eye_steps,
-               'img_eye_donts': v_img_eye_donts}
-
-
-VISUALS = {'img_models': v_img_models, 'img_palette': v_img_palette, 'img_type': v_img_type, 'img_strokes': v_img_strokes,
                'img_gaps': v_img_gaps, 'img_hatch': v_img_hatch, 'img_frame': v_img_frame, 'img_circles': v_img_circles,
                'img_labels': v_img_labels, 'img_ornaments': v_img_ornaments, 'img_construction': v_img_construction,
                'img_shapes': v_img_shapes, 'img_info_pieces': v_img_info_pieces, 'img_axis': v_img_axis, 'img_zones': v_img_zones,

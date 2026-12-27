@@ -8,7 +8,7 @@
 | Creado | [FECHA], con Project Manager |
 | Autor | [AUTOR] |
 
-> **Si mueves o renombras esta carpeta**, cambia la ruta en tres sitios: la tabla de arriba, `00_INICIO_CHAT.md` y el campo `proyecto.ruta` de `00_CONFIG/00_PROJECT_CONFIG.json`. Claude usa esa ruta para pedir acceso.
+> **Si mueves o renombras esta carpeta**, usa el botón «Actualizar ruta» de Project Manager y elige esta carpeta: cambia la ruta en la tabla de arriba, en `00_INICIO_CHAT.md` y en el campo `proyecto.ruta` de `00_CONFIG/00_PROJECT_CONFIG.json` de una vez. Claude usa esa ruta para pedir acceso.
 
 ## Para empezar
 
